@@ -1,0 +1,243 @@
+#/* ---------------------------
+   NETFLIX-STYLE GLOBAL CSS
+   (replace entire index.css)
+   --------------------------- */
+{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root{
+  --bg-dark:#141414;
+  --card-dark:#000000b8; 
+  --card-border:#222;
+  --muted:#b3b3b3;
+  --accent:#e50914;
+  --glass-blur: 6px;
+}
+html,body,#root {
+  height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-dark);
+  color: #fff;
+  line-height: 1.3;
+  -webkit-font-smoothing: antialiased;
+}
+.login-bg {
+  width: 100vw;
+  height: 100vh;
+  background-image: url("https://mustafaselman.github.io/001-netflix-surveyform/background_image.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28px;
+}
+.login-bg::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  pointer-events: none;
+  z-index: 0;
+}
+.login-container {
+  position: relative;
+  z-index: 2; 
+  width: min(420px, 92%);
+  background: var(--card-dark);
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  padding: 34px 28px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.login-container h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+.login-container p.lead {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.login-container input[type="text"],
+.login-container input[type="password"]{
+  width: 100%;
+  padding: 12px 14px;
+  background: #222;
+  border: 1px solid #333;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+  transition: border 0.12s, box-shadow 0.12s, transform 0.12s;
+}
+
+.login-container input::placeholder {
+  color: #9b9b9b;
+}
+.login-container input:focus{
+  border-color: rgba(229,9,20,0.9);
+  box-shadow: 0 4px 18px rgba(233,9,20,0.07);
+  transform: translateY(-1px);
+}
+.login-container button[type="submit"] {
+  margin-top: 4px;
+  padding: 12px 14px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.12s, transform 0.09s;
+}
+
+.login-container button[type="submit"]:hover{
+  background: #f6121d;
+  transform: translateY(-1px);
+}
+.login-links {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+}
+.modal-box {
+  min-width: 260px;
+  max-width: 90%;
+  background: rgba(0,0,0,0.9);
+  border-radius: 10px;
+  border: 2px solid rgba(233,9,20,0.95);
+  padding: 22px 26px;
+  text-align: center;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+.modal-box.success {
+  border-color: rgba(0,200,120,0.9);
+  box-shadow: 0 10px 40px rgba(0,200,120,0.08);
+}
+.modal-box.error {
+  border-color: rgba(233,9,14,0.95);
+  box-shadow: 0 10px 40px rgba(233,9,14,0.08);
+}
+.header {
+  padding: 18px 36px;
+  font-size: 26px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(0,0,0,0.12), transparent 60%);
+}
+.movie-row {
+  margin-top: 18px;
+  padding-left: 36px;
+}
+
+.movie-row h2 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  color: #fff;
+}
+.movie-list {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+.movie-card {
+  min-width: 180px;
+  height: 104px;
+  background: linear-gradient(180deg,#333,#2b2b2b);
+  border-radius: 8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  transition: transform .18s ease, box-shadow .18s ease;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+.movie-card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+.movie-list::-webkit-scrollbar {
+  height: 9px;
+}
+.movie-list::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.06);
+  border-radius: 999px;
+}
+.admin-container{
+  padding: 36px;
+}
+.admin-box{
+  background:#111;
+  padding:20px;
+  border-radius:8px;
+  border:1px solid #222;
+  color: var(--muted);
+}
+@media (max-width: 520px) {
+  .login-container {
+    padding: 20px;
+  }
+  .login-container h1 { font-size: 24px; }
+  .movie-card { min-width: 140px; height: 88px; }
+}
+button:active { transform: translateY(0); }
+a { color: inherit; text-decoration: none; }
+.movie-card {
+  min-width: 180px;
+  height: 260px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #222;
+  border: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.movie-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.movie-card:hover {
+  transform: scale(1.12);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+}
